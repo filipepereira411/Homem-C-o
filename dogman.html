@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tree House Comix Presents: DOG MAN!</title>
+  <style>
+    body {
+      background-color: #fdf5e6;
+      font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", sans-serif;
+      color: #111;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .comic-page {
+      max-width: 800px;
+      width: 100%;
+      background: #fff;
+      border: 5px solid #000;
+      box-shadow: 10px 10px 0px #000;
+      padding: 25px;
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 4px solid #000;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .publisher {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: #ffde00;
+      display: inline-block;
+      padding: 4px 12px;
+      border: 2px solid #000;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin: 10px 0;
+      color: #e62e2d;
+      text-shadow: 3px 3px 0px #000;
+      letter-spacing: 2px;
+    }
+
+    .creators {
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .panel {
+      border: 4px solid #000;
+      padding: 15px;
+      background-color: #e8f4f8;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel:nth-child(2) {
+      background-color: #fff3cd;
+    }
+
+    .panel:nth-child(3) {
+      background-color: #fde2e4;
+    }
+
+    .speech-bubble {
+      background: #fff;
+      border: 3px solid #000;
+      border-radius: 20px;
+      padding: 10px 14px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .character-art {
+      font-size: 4rem;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .caption {
+      background: #ffde00;
+      border: 2px solid #000;
+      padding: 5px 8px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .flip-o-rama {
+      border: 4px dashed #e62e2d;
+      background: #fff9db;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .flip-o-rama h2 {
+      margin-top: 0;
+      color: #e62e2d;
+      text-transform: uppercase;
+    }
+
+    .action-stage {
+      font-size: 3rem;
+      margin: 15px 0;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      background: #00a8e8;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: 3px solid #000;
+      box-shadow: 4px 4px 0px #000;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #000;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="comic-page">
+    <header>
+      <div class="publisher">Tree House Comix, Inc. Presents</div>
+      <h1>DOG MAN!</h1>
+      <div class="creators">Written by George Beard &bull; Illustrated by Harold Hutchins</div>
+    </header>
+
+    <section class="panel-grid">
+      <div class="panel">
+        <div class="caption">Chapter 1: Oh Noes!</div>
+        <div class="speech-bubble">"I am Petey, the world's most evilest cat! Nyeheheh!"</div>
+        <div class="character-art">😼🧪</div>
+        <div class="caption">Petey is up to no good!</div>
+      </div>
+
+      <div class="panel">
+        <div class="caption">Meanwhile...</div>
+        <div class="speech-bubble">"Arf! Bark! Ruff!" (Translation: Stop right there, Petey!)</div>
+        <div class="character-art">🐶👮‍♂️</div>
+        <div class="caption">Part dog. Part man. All hero!</div>
+      </div>
+
+      <div class="panel">
+        <div class="caption">Back at the station</div>
+        <div class="speech-bubble">"DOG MAN! Stop licking my face and go catch that cat!"</div>
+        <div class="character-art">🤬🚓</div>
+        <div class="caption">Chief is yelling again!</div>
+      </div>
+    </section>
+
+    <section class="flip-o-rama">
+      <h2>⚡ Interactive Flip-O-Rama! ⚡</h2>
+      <p>Click the button fast to animate the epic battle!</p>
+      <div class="action-stage" id="stage">🐶 👊 💥 😼</div>
+      <button onclick="flipFrame()">FLIP PAGE!</button>
+    </section>
+
+    <footer>
+      Printed at Jerome Horwitz Elementary School (Don't tell Mr. Krupp!)
+    </footer>
+  </div>
+
+  <script>
+    let frame = 0;
+    const frames = [
+      "🐶 👊 💥 😼",
+      "😼 💨 🐾 🐶",
+      "🐶 🦴 ⚡ 😿",
+      "🏆 🐶 🎉 🚓"
+    ];
+
+    function flipFrame() {
+      frame = (frame + 1) % frames.length;
+      document.getElementById("stage").textContent = frames[frame];
+    }
+  </script>
+
+</body>
+</html>
